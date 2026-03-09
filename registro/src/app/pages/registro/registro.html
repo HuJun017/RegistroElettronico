@@ -1,0 +1,178 @@
+<div class="registro-container">
+  <h1>Registro Elettronico</h1>
+  <p class="subtitle">
+    {{ isProf ? 'Vista Professore' : 'Vista Studente — ' + auth.getUsername() }}
+  </p>
+
+  @if (errore()) {
+    <div class="alert-error">{{ errore() }}</div>
+  }
+
+  <!-- Tab bar -->
+  <div class="tabs">
+    <button
+      [class.active]="activeTab() === 'voti'"
+      (click)="activeTab.set('voti')"
+    >Voti</button>
+    <button
+      [class.active]="activeTab() === 'assenze'"
+      (click)="activeTab.set('assenze')"
+    >Assenze</button>
+  </div>
+
+  <!-- ─── FILTRO STUDENTE (solo professore) ─── -->
+  @if (isProf) {
+    <div class="filtro-row">
+      <label>Filtra per studente:</label>
+      <select [(ngModel)]="filtroStudenteId" (ngModelChange)="onFiltroChange()" class="select-input">
+        <option [ngValue]="undefined">Tutti</option>
+        @for (s of studenti(); track s.id) {
+          <option [ngValue]="s.id">{{ s.nome }}</option>
+        }
+      </select>
+    </div>
+  }
+
+  <!-- ════════════ TAB VOTI ════════════ -->
+  @if (activeTab() === 'voti') {
+
+    <!-- Form aggiungi voto (solo professore) -->
+    @if (isProf) {
+      <div class="form-card">
+        <h3>Aggiungi Voto</h3>
+        <div class="form-row">
+          <select [(ngModel)]="nuovoVoto.studente_id" class="select-input">
+            <option [ngValue]="0" disabled>Seleziona studente</option>
+            @for (s of studenti(); track s.id) {
+              <option [ngValue]="s.id">{{ s.nome }}</option>
+            }
+          </select>
+          <select [(ngModel)]="nuovoVoto.materia" class="select-input">
+            <option value="" disabled>Seleziona materia</option>
+            @for (m of materie(); track m) {
+              <option [value]="m">{{ m }}</option>
+            }
+          </select>
+          <input
+            type="number" min="1" max="10"
+            [(ngModel)]="nuovoVoto.voto"
+            placeholder="Voto (1-10)"
+            class="num-input"
+          />
+          <input
+            type="date"
+            [(ngModel)]="nuovoVoto.data"
+            class="date-input"
+          />
+          <input
+            type="text"
+            [(ngModel)]="nuovoVoto.note"
+            placeholder="Note (opzionale)"
+            class="text-input"
+          />
+          <button
+            (click)="addVoto()"
+            [disabled]="!nuovoVoto.studente_id || !nuovoVoto.materia || !nuovoVoto.data"
+            class="btn-primary"
+          >Aggiungi</button>
+        </div>
+      </div>
+    }
+
+    <!-- Media voti -->
+    @if (mediaVoti() !== null) {
+      <div class="media-box">
+        Media: <strong>{{ mediaVoti() }}</strong>
+      </div>
+    }
+
+    <!-- Tabella voti -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          @if (isProf) { <th>Studente</th> }
+          <th>Materia</th>
+          <th>Voto</th>
+          <th>Data</th>
+          <th>Note</th>
+          @if (isProf) { <th></th> }
+        </tr>
+      </thead>
+      <tbody>
+        @for (v of voti(); track v.id) {
+          <tr>
+            @if (isProf) { <td>{{ v.studente_nome }}</td> }
+            <td>{{ v.materia }}</td>
+            <td>
+              <span [class]="v.voto >= 6 ? 'badge-ok' : 'badge-ko'">{{ v.voto }}</span>
+            </td>
+            <td>{{ v.data }}</td>
+            <td>{{ v.note }}</td>
+            @if (isProf) {
+              <td>
+                <button class="btn-delete" (click)="deleteVoto(v.id)">✕</button>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr><td [attr.colspan]="isProf ? 6 : 4" class="empty-row">Nessun voto presente</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <!-- ════════════ TAB ASSENZE ════════════ -->
+  @if (activeTab() === 'assenze') {
+
+    <!-- Form aggiungi assenza (solo professore) -->
+    @if (isProf) {
+      <div class="form-card">
+        <h3>Aggiungi Assenza</h3>
+        <div class="form-row">
+          <select [(ngModel)]="nuovaAssenza.studente_id" class="select-input">
+            <option [ngValue]="0" disabled>Seleziona studente</option>
+            @for (s of studenti(); track s.id) {
+              <option [ngValue]="s.id">{{ s.nome }}</option>
+            }
+          </select>
+          <input
+            type="date"
+            [(ngModel)]="nuovaAssenza.data"
+            class="date-input"
+          />
+          <button
+            (click)="addAssenza()"
+            [disabled]="!nuovaAssenza.studente_id || !nuovaAssenza.data"
+            class="btn-primary"
+          >Aggiungi</button>
+        </div>
+      </div>
+    }
+
+    <!-- Tabella assenze -->
+    <table class="data-table">
+      <thead>
+        <tr>
+          @if (isProf) { <th>Studente</th> }
+          <th>Data</th>
+          @if (isProf) { <th></th> }
+        </tr>
+      </thead>
+      <tbody>
+        @for (a of assenze(); track a.id) {
+          <tr>
+            @if (isProf) { <td>{{ a.studente_nome }}</td> }
+            <td>{{ a.data }}</td>
+            @if (isProf) {
+              <td>
+                <button class="btn-delete" (click)="deleteAssenza(a.id)">✕</button>
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr><td [attr.colspan]="isProf ? 3 : 1" class="empty-row">Nessuna assenza presente</td></tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

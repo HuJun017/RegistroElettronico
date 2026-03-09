@@ -11,5 +11,10 @@ services:
       KC_PROXY_HEADERS: "xforwarded"
     ports:
       - "8080:8080"
+    volumes:
+      - keycloak_data:/opt/keycloak/data  # ← aggiunta questa riga
     command:
       - start-dev
+
+volumes:
+  keycloak_data:  # ← e questa sezione

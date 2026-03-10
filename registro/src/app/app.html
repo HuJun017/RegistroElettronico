@@ -1,14 +1,30 @@
+<div class="top-accent"></div>
+
 <nav class="navbar">
-  <a routerLink="/registro" class="nav-brand">Registro Elettronico</a>
+  <a [routerLink]="auth.hasRole('docente') ? '/docente' : '/studente'" class="nav-brand">
+    <div class="nav-logo">📚</div>
+    Registro Elettronico
+  </a>
   <div class="nav-links">
     @if (auth.isLoggedIn()) {
-      <a routerLink="/registro" class="nav-link">Registro</a>
-      <span class="nav-user">{{ auth.getUsername() }}</span>
+      @if (auth.hasRole('docente')) {
+        <a routerLink="/docente" class="nav-link">Registro</a>
+      } @else {
+        <a routerLink="/studente" class="nav-link">Il mio Registro</a>
+      }
+      <div class="nav-separator"></div>
+      <span class="nav-user">👤 {{ auth.getUsername() }}</span>
       <button class="btn-logout" (click)="auth.logout()">Esci</button>
     } @else {
       <button class="btn-login" (click)="auth.login()">Accedi</button>
     }
   </div>
 </nav>
+
+<div class="sub-header">
+  <span class="breadcrumb">
+    Home &rsaquo; <span>{{ auth.hasRole('docente') ? 'Registro Docente' : 'Registro Studente' }}</span>
+  </span>
+</div>
 
 <router-outlet />

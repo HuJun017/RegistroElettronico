@@ -4,3 +4,4 @@ PyJWT[crypto]
 cryptography
 requests
 python-dotenv
+pymongo

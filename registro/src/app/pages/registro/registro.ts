@@ -20,30 +20,22 @@ export class Registro implements OnInit {
   auth = inject(AuthService);
   private svc = inject(RegistroService);
 
-  isProf = this.auth.hasRole('user_plus');
+  isProf = this.auth.hasRole('docente');
 
-  // Tab attiva
   activeTab = signal<'voti' | 'assenze'>('voti');
 
-  // Dati
   studenti = signal<Studente[]>([]);
   materie = signal<string[]>([]);
   voti = signal<Voto[]>([]);
   assenze = signal<Assenza[]>([]);
 
-  // Filtro studente (professore)
-  filtroStudenteId = signal<number | undefined>(undefined);
+  filtroStudenteId = signal<string>('');
 
-  // Form voto
-  nuovoVoto = { studente_id: 0, materia: '', voto: 6, data: '', note: '' };
+  nuovoVoto = { studente_id: '', materia: '', voto: 6, data: '', note: '' };
+  nuovaAssenza = { studente_id: '', data: '' };
 
-  // Form assenza
-  nuovaAssenza = { studente_id: 0, data: '' };
-
-  // Messaggi errore
   errore = signal('');
 
-  // Media voti (calcolata sui voti visualizzati)
   mediaVoti = computed(() => {
     const v = this.voti();
     if (!v.length) return null;
@@ -61,11 +53,13 @@ export class Registro implements OnInit {
   }
 
   caricaVoti(): void {
-    this.svc.getVoti(this.filtroStudenteId()).subscribe((r) => this.voti.set(r.voti));
+    const id = this.filtroStudenteId() || undefined;
+    this.svc.getVoti(id).subscribe((r) => this.voti.set(r.voti));
   }
 
   caricaAssenze(): void {
-    this.svc.getAssenze(this.filtroStudenteId()).subscribe((r) => this.assenze.set(r.assenze));
+    const id = this.filtroStudenteId() || undefined;
+    this.svc.getAssenze(id).subscribe((r) => this.assenze.set(r.assenze));
   }
 
   onFiltroChange(): void {
@@ -78,15 +72,15 @@ export class Registro implements OnInit {
     this.svc.addVoto(this.nuovoVoto).subscribe({
       next: (v) => {
         this.voti.update((list) => [...list, v]);
-        this.nuovoVoto = { studente_id: 0, materia: '', voto: 6, data: '', note: '' };
+        this.nuovoVoto = { studente_id: '', materia: '', voto: 6, data: '', note: '' };
       },
       error: (e) => this.errore.set(e.error?.error ?? 'Errore'),
     });
   }
 
-  deleteVoto(id: number): void {
+  deleteVoto(id: string): void {
     this.svc.deleteVoto(id).subscribe(() => {
-      this.voti.update((list) => list.filter((v) => v.id !== id));
+      this.voti.update((list) => list.filter((v) => v._id !== id));
     });
   }
 
@@ -95,15 +89,15 @@ export class Registro implements OnInit {
     this.svc.addAssenza(this.nuovaAssenza.studente_id, this.nuovaAssenza.data).subscribe({
       next: (a) => {
         this.assenze.update((list) => [...list, a]);
-        this.nuovaAssenza = { studente_id: 0, data: '' };
+        this.nuovaAssenza = { studente_id: '', data: '' };
       },
       error: (e) => this.errore.set(e.error?.error ?? 'Errore'),
     });
   }
 
-  deleteAssenza(id: number): void {
+  deleteAssenza(id: string): void {
     this.svc.deleteAssenza(id).subscribe(() => {
-      this.assenze.update((list) => list.filter((a) => a.id !== id));
+      this.assenze.update((list) => list.filter((a) => a._id !== id));
     });
   }
 }

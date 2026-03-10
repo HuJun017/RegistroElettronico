@@ -1,0 +1,121 @@
+<div class="container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1 class="page-title">Registro di Classe</h1>
+    @if (mediaVoti()) {
+      <span class="media-badge">Media classe: {{ mediaVoti() }}</span>
+    }
+  </div>
+
+  <!-- Filtro studente -->
+  <div class="filtro-card">
+    <label>Filtra per studente:</label>
+    <select [(ngModel)]="filtroStudenteId" (ngModelChange)="onFiltroChange()">
+      <option value="">— Tutti gli studenti —</option>
+      @for (s of studenti(); track s._id) {
+        <option [value]="s._id">{{ s.nome }}</option>
+      }
+    </select>
+  </div>
+
+  @if (errore()) {
+    <div class="errore">⚠ {{ errore() }}</div>
+  }
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="activeTab() === 'voti'" (click)="activeTab.set('voti')">Voti</button>
+    <button [class.active]="activeTab() === 'assenze'" (click)="activeTab.set('assenze')">Assenze</button>
+  </div>
+
+  <!-- TAB VOTI -->
+  @if (activeTab() === 'voti') {
+    <div class="panel">
+      <!-- Form aggiungi voto -->
+      <div class="form-section">
+        <div class="form-section-title">Inserisci nuovo voto</div>
+        <div class="form-row">
+          <select [(ngModel)]="nuovoVoto.studente_id">
+            <option value="">Studente...</option>
+            @for (s of studenti(); track s._id) {
+              <option [value]="s._id">{{ s.nome }}</option>
+            }
+          </select>
+          <select [(ngModel)]="nuovoVoto.materia">
+            <option value="">Materia...</option>
+            @for (m of materie(); track m) {
+              <option [value]="m">{{ m }}</option>
+            }
+          </select>
+          <input type="number" [(ngModel)]="nuovoVoto.voto" min="1" max="10" placeholder="Voto" />
+          <input type="date" [(ngModel)]="nuovoVoto.data" />
+          <input type="text" [(ngModel)]="nuovoVoto.note" placeholder="Note" />
+          <button class="btn-add" (click)="addVoto()">Inserisci</button>
+        </div>
+      </div>
+
+      <!-- Tabella voti -->
+      <table class="ax-table">
+        <thead>
+          <tr>
+            <th>Studente</th><th>Materia</th><th>Voto</th><th>Data</th><th>Note</th><th style="width:50px"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of voti(); track v._id) {
+            <tr>
+              <td>{{ v.studente_nome }}</td>
+              <td>{{ v.materia }}</td>
+              <td><span class="voto-badge" [class.insufficiente]="v.voto < 6">{{ v.voto }}</span></td>
+              <td>{{ v.data }}</td>
+              <td>{{ v.note }}</td>
+              <td><button class="btn-delete" (click)="deleteVoto(v._id)">Elimina</button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="empty">Nessun voto presente per la selezione corrente.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- TAB ASSENZE -->
+  @if (activeTab() === 'assenze') {
+    <div class="panel">
+      <!-- Form aggiungi assenza -->
+      <div class="form-section">
+        <div class="form-section-title">Registra assenza</div>
+        <div class="form-row">
+          <select [(ngModel)]="nuovaAssenza.studente_id">
+            <option value="">Studente...</option>
+            @for (s of studenti(); track s._id) {
+              <option [value]="s._id">{{ s.nome }}</option>
+            }
+          </select>
+          <input type="date" [(ngModel)]="nuovaAssenza.data" />
+          <button class="btn-add" (click)="addAssenza()">Registra</button>
+        </div>
+      </div>
+
+      <!-- Tabella assenze -->
+      <table class="ax-table">
+        <thead>
+          <tr><th>Studente</th><th>Data assenza</th><th style="width:50px"></th></tr>
+        </thead>
+        <tbody>
+          @for (a of assenze(); track a._id) {
+            <tr>
+              <td>{{ a.studente_nome }}</td>
+              <td>{{ a.data }}</td>
+              <td><button class="btn-delete" (click)="deleteAssenza(a._id)">Elimina</button></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="3" class="empty">Nessuna assenza registrata per la selezione corrente.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</div>

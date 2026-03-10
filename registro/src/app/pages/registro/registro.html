@@ -26,8 +26,8 @@
       <label>Filtra per studente:</label>
       <select [(ngModel)]="filtroStudenteId" (ngModelChange)="onFiltroChange()" class="select-input">
         <option [ngValue]="undefined">Tutti</option>
-        @for (s of studenti(); track s.id) {
-          <option [ngValue]="s.id">{{ s.nome }}</option>
+        @for (s of studenti(); track s._id) {
+          <option [ngValue]="s._id">{{ s.nome }}</option>
         }
       </select>
     </div>
@@ -42,9 +42,9 @@
         <h3>Aggiungi Voto</h3>
         <div class="form-row">
           <select [(ngModel)]="nuovoVoto.studente_id" class="select-input">
-            <option [ngValue]="0" disabled>Seleziona studente</option>
-            @for (s of studenti(); track s.id) {
-              <option [ngValue]="s.id">{{ s.nome }}</option>
+            <option value="" disabled>Seleziona studente</option>
+            @for (s of studenti(); track s._id) {
+              <option [ngValue]="s._id">{{ s.nome }}</option>
             }
           </select>
           <select [(ngModel)]="nuovoVoto.materia" class="select-input">
@@ -99,7 +99,7 @@
         </tr>
       </thead>
       <tbody>
-        @for (v of voti(); track v.id) {
+        @for (v of voti(); track v._id) {
           <tr>
             @if (isProf) { <td>{{ v.studente_nome }}</td> }
             <td>{{ v.materia }}</td>
@@ -110,7 +110,7 @@
             <td>{{ v.note }}</td>
             @if (isProf) {
               <td>
-                <button class="btn-delete" (click)="deleteVoto(v.id)">✕</button>
+                <button class="btn-delete" (click)="deleteVoto(v._id)">✕</button>
               </td>
             }
           </tr>
@@ -130,9 +130,9 @@
         <h3>Aggiungi Assenza</h3>
         <div class="form-row">
           <select [(ngModel)]="nuovaAssenza.studente_id" class="select-input">
-            <option [ngValue]="0" disabled>Seleziona studente</option>
-            @for (s of studenti(); track s.id) {
-              <option [ngValue]="s.id">{{ s.nome }}</option>
+            <option value="" disabled>Seleziona studente</option>
+            @for (s of studenti(); track s._id) {
+              <option [ngValue]="s._id">{{ s.nome }}</option>
             }
           </select>
           <input
@@ -159,13 +159,13 @@
         </tr>
       </thead>
       <tbody>
-        @for (a of assenze(); track a.id) {
+        @for (a of assenze(); track a._id) {
           <tr>
             @if (isProf) { <td>{{ a.studente_nome }}</td> }
             <td>{{ a.data }}</td>
             @if (isProf) {
               <td>
-                <button class="btn-delete" (click)="deleteAssenza(a.id)">✕</button>
+                <button class="btn-delete" (click)="deleteAssenza(a._id)">✕</button>
               </td>
             }
           </tr>

@@ -2,16 +2,17 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { AuthService } from '../core/auth.service';
+import { environment } from '../../enviroments/enviroments';
 
 export interface Studente {
-  id: number;
+  _id: string;
   nome: string;
   username: string;
 }
 
 export interface Voto {
-  id: number;
-  studente_id: number;
+  _id: string;
+  studente_id: string;
   studente_nome: string;
   materia: string;
   voto: number;
@@ -20,13 +21,13 @@ export interface Voto {
 }
 
 export interface Assenza {
-  id: number;
-  studente_id: number;
+  _id: string;
+  studente_id: string;
   studente_nome: string;
   data: string;
 }
 
-const API = 'http://localhost:5000';
+const API = environment.apiUrl;
 
 @Injectable({ providedIn: 'root' })
 export class RegistroService {
@@ -49,7 +50,7 @@ export class RegistroService {
     });
   }
 
-  getVoti(studenteId?: number): Observable<{ voti: Voto[] }> {
+  getVoti(studenteId?: string): Observable<{ voti: Voto[] }> {
     let params = new HttpParams();
     if (studenteId) params = params.set('studente_id', studenteId);
     return this.http.get<{ voti: Voto[] }>(`${API}/registro/voti`, {
@@ -59,7 +60,7 @@ export class RegistroService {
   }
 
   addVoto(payload: {
-    studente_id: number;
+    studente_id: string;
     materia: string;
     voto: number;
     data: string;
@@ -70,13 +71,13 @@ export class RegistroService {
     });
   }
 
-  deleteVoto(id: number): Observable<void> {
+  deleteVoto(id: string): Observable<void> {
     return this.http.delete<void>(`${API}/registro/voti/${id}`, {
       headers: this.headers(),
     });
   }
 
-  getAssenze(studenteId?: number): Observable<{ assenze: Assenza[] }> {
+  getAssenze(studenteId?: string): Observable<{ assenze: Assenza[] }> {
     let params = new HttpParams();
     if (studenteId) params = params.set('studente_id', studenteId);
     return this.http.get<{ assenze: Assenza[] }>(`${API}/registro/assenze`, {
@@ -85,7 +86,7 @@ export class RegistroService {
     });
   }
 
-  addAssenza(studenteId: number, data: string): Observable<Assenza> {
+  addAssenza(studenteId: string, data: string): Observable<Assenza> {
     return this.http.post<Assenza>(
       `${API}/registro/assenze`,
       { studente_id: studenteId, data },
@@ -93,7 +94,7 @@ export class RegistroService {
     );
   }
 
-  deleteAssenza(id: number): Observable<void> {
+  deleteAssenza(id: string): Observable<void> {
     return this.http.delete<void>(`${API}/registro/assenze/${id}`, {
       headers: this.headers(),
     });

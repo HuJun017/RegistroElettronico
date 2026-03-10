@@ -25,8 +25,7 @@ export const appConfig: ApplicationConfig = {
     { provide: Keycloak, useValue: keycloakInstance },
     provideAppInitializer(() =>
       keycloakInstance.init({
-        onLoad: 'check-sso',
-        silentCheckSsoRedirectUri: window.location.origin + '/silent-check-sso.html',
+        onLoad: 'login-required',
       })
     ),
   ],

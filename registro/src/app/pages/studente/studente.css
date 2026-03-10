@@ -1,0 +1,149 @@
+.container {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+}
+
+/* ── Page header ── */
+.page-header {
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #003f7d;
+}
+
+.page-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #003f7d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ── Stat cards stile Axios ── */
+.stats-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 150px;
+  background: #fff;
+  border: 1px solid #c8d8ea;
+  border-top: 3px solid #003f7d;
+  padding: 0.9rem 1.1rem;
+}
+
+.stat-card .stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #546e7a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.35rem;
+}
+
+.stat-card .stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #003f7d;
+  line-height: 1;
+}
+
+.stat-card.media { border-top-color: #e8860a; }
+.stat-card.media .stat-value { color: #e8860a; }
+.stat-card.assenze { border-top-color: #c62828; }
+.stat-card.assenze .stat-value { color: #c62828; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex;
+  margin-bottom: 0;
+  gap: 2px;
+}
+
+.tabs button {
+  padding: 0.55rem 1.4rem;
+  border: 1px solid #c8d8ea;
+  border-bottom: none;
+  background: #dce8f5;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1565c0;
+  border-radius: 3px 3px 0 0;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+
+.tabs button.active {
+  background: #fff;
+  color: #003f7d;
+  border-color: #c8d8ea;
+  position: relative;
+  z-index: 1;
+}
+
+.tabs button:hover:not(.active) { background: #c5daf0; }
+
+/* ── Panel ── */
+.panel {
+  background: #fff;
+  border: 1px solid #c8d8ea;
+  border-top: 3px solid #003f7d;
+  padding: 1.25rem;
+}
+
+/* ── Table ── */
+.ax-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.ax-table thead tr {
+  background: #003f7d;
+  color: #fff;
+}
+
+.ax-table th {
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid #00356b;
+}
+
+.ax-table td {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #dde5ee;
+  color: #2c3e50;
+}
+
+.ax-table tbody tr:nth-child(even) td { background: #f0f6fc; }
+.ax-table tbody tr:hover td { background: #dce8f5; }
+
+.voto-badge {
+  display: inline-block;
+  min-width: 2rem;
+  text-align: center;
+  padding: 0.15rem 0.4rem;
+  border-radius: 2px;
+  font-weight: 700;
+  background: #c8e6c9;
+  color: #1b5e20;
+}
+
+.voto-badge.insufficiente { background: #ffcdd2; color: #b71c1c; }
+
+.empty {
+  text-align: center;
+  color: #78909c;
+  padding: 2rem;
+  font-style: italic;
+  background: #fafbfc;
+}

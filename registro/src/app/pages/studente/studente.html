@@ -1,0 +1,71 @@
+<div class="container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <h1 class="page-title">Il mio Registro</h1>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stats-row">
+    <div class="stat-card media">
+      <div class="stat-label">Media voti</div>
+      <div class="stat-value">{{ mediaVoti() ?? '—' }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Voti registrati</div>
+      <div class="stat-value">{{ voti().length }}</div>
+    </div>
+    <div class="stat-card assenze">
+      <div class="stat-label">Giorni di assenza</div>
+      <div class="stat-value">{{ assenze().length }}</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="activeTab() === 'voti'" (click)="activeTab.set('voti')">Voti</button>
+    <button [class.active]="activeTab() === 'assenze'" (click)="activeTab.set('assenze')">Assenze</button>
+  </div>
+
+  <!-- TAB VOTI -->
+  @if (activeTab() === 'voti') {
+    <div class="panel">
+      <table class="ax-table">
+        <thead>
+          <tr><th>Materia</th><th>Voto</th><th>Data</th><th>Note del docente</th></tr>
+        </thead>
+        <tbody>
+          @for (v of voti(); track v._id) {
+            <tr>
+              <td>{{ v.materia }}</td>
+              <td><span class="voto-badge" [class.insufficiente]="v.voto < 6">{{ v.voto }}</span></td>
+              <td>{{ v.data }}</td>
+              <td>{{ v.note }}</td>
+            </tr>
+          } @empty {
+            <tr><td colspan="4" class="empty">Nessun voto registrato.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- TAB ASSENZE -->
+  @if (activeTab() === 'assenze') {
+    <div class="panel">
+      <table class="ax-table">
+        <thead>
+          <tr><th>Data assenza</th></tr>
+        </thead>
+        <tbody>
+          @for (a of assenze(); track a._id) {
+            <tr><td>{{ a.data }}</td></tr>
+          } @empty {
+            <tr><td class="empty">Nessuna assenza registrata.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+</div>
